@@ -1,12 +1,12 @@
 ---
 layout: base.njk
 permalink: /
-titulo: Advogados em Bastos/SP
-descricao: Escritório de advocacia em Bastos/SP, com atuação em trabalhista, criminal, cível, família, consumidor e empresarial, para pessoas físicas e empresas.
+titulo: Advogados em Bastos e Marília/SP
+descricao: Escritório de advocacia em Bastos/SP e Marília/SP, com atuação em trabalhista, criminal, cível, família, consumidor e empresarial, para pessoas físicas e empresas.
 ---
 <section class="capa"{% if site.foto_capa %} style="--foto: url('{{ site.foto_capa }}')"{% endif %}>
   <div class="capa__conteudo">
-    <p class="sobretitulo">Advocacia em Bastos/SP</p>
+    <p class="sobretitulo">Advocacia em Bastos e Marília/SP</p>
     <h1>{{ inicio.chamada }}</h1>
     <p class="capa__sub">{{ inicio.subtitulo }}</p>
     <div class="capa__acoes">
@@ -84,6 +84,7 @@ descricao: Escritório de advocacia em Bastos/SP, com atuação em trabalhista, 
         <p class="unidade__tipo">{{ u.tipo }}</p>
         <h3>{{ u.cidade }}</h3>
         <p>{{ u.endereco }}<br>CEP {{ u.cep }}</p>
+        {% if u.telefone %}<p>WhatsApp <a class="link link--claro" href="https://wa.me/{{ u.whatsapp }}?text={{ site.whatsapp_mensagem | urlencode }}" target="_blank" rel="noopener">{{ u.telefone }}</a></p>{% endif %}
         {% if u.horario %}<p>{{ u.horario }}</p>{% endif %}
         {% if u.mapa %}<p><a class="link link--claro" href="{{ u.mapa }}" target="_blank" rel="noopener">Ver no mapa</a></p>{% endif %}
       </div>

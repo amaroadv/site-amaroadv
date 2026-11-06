@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-titulo: Endereço e unidades em Bastos/SP
-descricao: "Rua Vereador Shigueru Shida, nº 106, Jardim Hikari, Bastos/SP, CEP 17694-010. Atendimento de segunda a sexta, das 8h às 18h."
+titulo: Endereço e unidades em Bastos e Marília/SP
+descricao: "Sede na Rua Vereador Shigueru Shida, nº 106, Jardim Hikari, Bastos/SP, e filial na Avenida das Esmeraldas, nº 821, sala 512, Marília/SP. Atendimento de segunda a sexta, das 8h às 18h."
 permalink: /unidades/
 ---
 <section class="secao">
@@ -16,6 +16,7 @@ permalink: /unidades/
         <p class="unidade__tipo">{{ u.tipo }}</p>
         <h2>{{ u.cidade }}</h2>
         <p>{{ u.endereco }}<br>CEP {{ u.cep }}</p>
+        {% if u.telefone %}<p>WhatsApp <a class="link" href="https://wa.me/{{ u.whatsapp }}?text={{ site.whatsapp_mensagem | urlencode }}" target="_blank" rel="noopener">{{ u.telefone }}</a></p>{% endif %}
         {% if u.horario %}<p>{{ u.horario }}</p>{% endif %}
         {% if u.mapa %}<p><a class="link" href="{{ u.mapa }}" target="_blank" rel="noopener">Ver no mapa</a></p>{% endif %}
       </div>

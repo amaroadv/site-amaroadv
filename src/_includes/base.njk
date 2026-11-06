@@ -20,25 +20,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LegalService",
-    "name": "{{ site.nome }}",
-    "legalName": "{{ site.razao_social }}",
-    "url": "{{ site.url }}",
-    "email": "{{ site.email }}",
-    "telephone": "{% if site.telefone %}{{ site.telefone }}{% else %}+{{ site.whatsapp }}{% endif %}",
-    "image": "{{ site.url }}/assets/img/og.jpg",
-    "areaServed": { "@type": "City", "name": "Bastos" },
-    "openingHours": "Mo-Fr 08:00-18:00",
-    "hasMap": "{{ site.unidades[0].mapa }}",
-    "sameAs": ["https://www.instagram.com/{{ site.instagram }}/", "{{ site.linkedin_url }}"],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "{{ site.unidades[0].endereco }}",
-      "addressLocality": "Bastos",
-      "addressRegion": "SP",
-      "postalCode": "{{ site.unidades[0].cep }}",
-      "addressCountry": "BR"
-    }
+    "@graph": [
+    {% for u in site.unidades %}{
+      "@type": "LegalService",
+      "@id": "{{ site.url }}/#{{ u.cidade | slugify }}",
+      "name": "{{ site.nome }}",
+      "legalName": "{{ site.razao_social }}",
+      "url": "{{ site.url }}",
+      "email": "{{ site.email }}",
+      "telephone": "+{{ u.whatsapp or site.whatsapp }}",
+      "image": "{{ site.url }}/assets/img/og.jpg",
+      "areaServed": { "@type": "City", "name": "{{ u.cidade | replace('/SP', '') }}" },
+      "openingHours": "Mo-Fr 08:00-18:00",
+      "hasMap": "{{ u.mapa }}",
+      "sameAs": ["https://www.instagram.com/{{ site.instagram }}/", "{{ site.linkedin_url }}"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ u.endereco }}",
+        "addressLocality": "{{ u.cidade | replace('/SP', '') }}",
+        "addressRegion": "SP",
+        "postalCode": "{{ u.cep }}",
+        "addressCountry": "BR"
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+    ]
   }
   </script>
 </head>
@@ -77,7 +83,7 @@
         <p class="rodape__nome">{{ site.razao_social }}</p>
         <p>{{ site.registro_oab }} · CNPJ {{ site.cnpj }}</p>
         {% for u in site.unidades %}
-        <p>{{ u.endereco }}, {{ u.cidade }}, CEP {{ u.cep }}</p>
+        <p>{{ u.endereco }}, {{ u.cidade }}, CEP {{ u.cep }}{% if u.telefone %} · {{ u.telefone }}{% endif %}</p>
         {% endfor %}
       </div>
       <div>

@@ -4,7 +4,7 @@
   "registro_oab": "OAB/SP 29.774",
   "cnpj": "33.650.587/0001-33",
   "url": "https://amaroadv.adv.br",
-  "descricao": "Escritório de advocacia em Bastos/SP, com atuação consultiva e contenciosa para pessoas físicas e empresas.",
+  "descricao": "Escritório de advocacia em Bastos/SP e Marília/SP, com atuação consultiva e contenciosa para pessoas físicas e empresas.",
   "email": "amaroadv@hotmail.com",
   "telefone": "",
   "whatsapp": "5514997276879",
@@ -21,7 +21,19 @@
       "cep": "17694-010",
       "horario": "Segunda a sexta, das 8h às 18h",
       "mapa": "https://www.google.com/maps/search/?api=1&query=Rua+Vereador+Shigueru+Shida+106+Bastos+SP",
-      "foto": "/assets/img/fachada-entrada.jpg?v=5"
+      "foto": "/assets/img/fachada-entrada.jpg?v=5",
+      "telefone": "(14) 99727-6879",
+      "whatsapp": "5514997276879"
+    },
+    {
+      "cidade": "Marília/SP",
+      "tipo": "Filial",
+      "endereco": "Avenida das Esmeraldas, nº 821, 5º andar, Sala 512, Complexo Empresarial Villas Bôas, Jardim Tangará",
+      "cep": "17516-000",
+      "horario": "Segunda a sexta, das 8h às 18h",
+      "telefone": "(14) 99757-3368",
+      "whatsapp": "5514997573368",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Avenida+das+Esmeraldas+821+Jardim+Tangar%C3%A1+Mar%C3%ADlia+SP"
     }
   ],
   "whatsapp_exibicao": "(14) 99727-6879",
