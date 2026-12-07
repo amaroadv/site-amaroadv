@@ -88,6 +88,7 @@
       </div>
       <div>
         <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        {% if site.email2 %}<p><a href="mailto:{{ site.email2 }}">{{ site.email2 }}</a></p>{% endif %}
         <p><a href="https://instagram.com/{{ site.instagram }}" rel="noopener" target="_blank">Instagram @{{ site.instagram }}</a></p>
         <p><a href="{{ site.linkedin_url }}" rel="noopener" target="_blank">LinkedIn {{ site.linkedin_nome }}</a></p>
         <p><a href="/privacidade/">Aviso de privacidade</a></p>

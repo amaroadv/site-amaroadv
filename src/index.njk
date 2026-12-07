@@ -93,6 +93,7 @@ descricao: Escritório de advocacia em Bastos/SP e Marília/SP, com atuação em
         <p class="unidade__tipo">Canais</p>
         {% if site.telefone %}<p>Telefone {{ site.telefone }}</p>{% endif %}
         <p><a class="link link--claro" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        {% if site.email2 %}<p><a class="link link--claro" href="mailto:{{ site.email2 }}">{{ site.email2 }}</a></p>{% endif %}
         {% if site.whatsapp %}<p><a class="link link--claro" href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_mensagem | urlencode }}" target="_blank" rel="noopener">WhatsApp do escritório</a></p>{% endif %}
       </div>
     </div>
